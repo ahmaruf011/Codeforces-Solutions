@@ -6,14 +6,14 @@
 
 | Total Problems | Topics |
 |---|---|
-| 33 | 21 |
+| 34 | 21 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [binary search](#binary-search) (1)
-- [brute force](#brute-force) (6)
+- [brute force](#brute-force) (7)
 - [constructive algorithms](#constructive-algorithms) (3)
 - [data structures](#data-structures) (4)
 - [dp](#dp) (6)
@@ -24,8 +24,8 @@
 - [graphs](#graphs) (1)
 - [greedy](#greedy) (6)
 - [hashing](#hashing) (3)
-- [implementation](#implementation) (11)
-- [math](#math) (8)
+- [implementation](#implementation) (12)
+- [math](#math) (9)
 - [number theory](#number-theory) (1)
 - [probabilities](#probabilities) (1)
 - [shortest paths](#shortest-paths) (1)
@@ -52,6 +52,7 @@
 | 6D | [Lizards and Basements 2](https://codeforces.com/contest/6/problem/D) | 2600 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/6/D%20-%20Lizards%20and%20Basements%202/solution.cpp) |
 | 7A | [Kalevitch and Chess](https://codeforces.com/contest/7/problem/A) | 1100 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/7/A%20-%20Kalevitch%20and%20Chess/solution.cpp) |
 | 9B | [Running Student](https://codeforces.com/contest/9/problem/B) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/B%20-%20Running%20Student/solution.cpp) |
+| 9C | [Hexadecimal's Numbers](https://codeforces.com/contest/9/problem/C) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/C%20-%20Hexadecimal's%20Numbers/solution.cpp) |
 
 ### constructive algorithms
 
@@ -148,6 +149,7 @@
 | 7B | [Memory Manager](https://codeforces.com/contest/7/problem/B) | 1600 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/7/B%20-%20Memory%20Manager/solution.cpp) |
 | 7E | [Defining Macros](https://codeforces.com/contest/7/problem/E) | 2600 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/7/E%20-%20Defining%20Macros/solution.cpp) |
 | 9B | [Running Student](https://codeforces.com/contest/9/problem/B) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/B%20-%20Running%20Student/solution.cpp) |
+| 9C | [Hexadecimal's Numbers](https://codeforces.com/contest/9/problem/C) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/C%20-%20Hexadecimal's%20Numbers/solution.cpp) |
 
 ### math
 
@@ -161,6 +163,7 @@
 | 5D | [Follow Traffic Rules](https://codeforces.com/contest/5/problem/D) | 2100 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/5/D%20-%20Follow%20Traffic%20Rules/solution.cpp) |
 | 7C | [Line](https://codeforces.com/contest/7/problem/C) | 1800 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/7/C%20-%20Line/solution.cpp) |
 | 9A | [Die Roll](https://codeforces.com/contest/9/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/A%20-%20Die%20Roll/solution.cpp) |
+| 9C | [Hexadecimal's Numbers](https://codeforces.com/contest/9/problem/C) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/C%20-%20Hexadecimal's%20Numbers/solution.cpp) |
 
 ### number theory
 
