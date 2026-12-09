@@ -6,7 +6,7 @@
 
 | Total Problems | Topics |
 |---|---|
-| 39 | 24 |
+| 40 | 24 |
 
 ---
 
@@ -19,7 +19,7 @@
 - [data structures](#data-structures) (4)
 - [dfs and similar](#dfs-and-similar) (1)
 - [divide and conquer](#divide-and-conquer) (1)
-- [dp](#dp) (8)
+- [dp](#dp) (9)
 - [dsu](#dsu) (2)
 - [expression parsing](#expression-parsing) (1)
 - [games](#games) (1)
@@ -104,6 +104,7 @@
 | 8E | [Beads](https://codeforces.com/contest/8/problem/E) | 2600 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/8/E%20-%20Beads/solution.cpp) |
 | 9D | [How many trees?](https://codeforces.com/contest/9/problem/D) | 1900 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/9/D%20-%20How%20many%20trees%3F/solution.cpp) |
 | 10B | [Cinema Cashier](https://codeforces.com/contest/10/problem/B) | 1500 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/10/B%20-%20Cinema%20Cashier/solution.cpp) |
+| 10D | [LCIS](https://codeforces.com/contest/10/problem/D) | 2800 | [C++23 (GCC 14-64, msys2)](https://github.com/ahmaruf011/Codeforces-Solutions/blob/HEAD/10/D%20-%20LCIS/solution.cpp) |
 
 ### dsu
 
