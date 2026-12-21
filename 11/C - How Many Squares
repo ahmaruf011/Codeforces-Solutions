@@ -1,17 +1,141 @@
-<h2><a href="https://codeforces.com/contest/11/problem/C" target="_blank" rel="noopener noreferrer">11C — How Many Squares?</a></h2>
-
-| | |
-|---|---|
-| **Difficulty** | 2200 |
-| **Language** | C++23 (GCC 14-64, msys2) |
-| **Verdict** | ✅ Accepted |
-| **Problem Link** | [Codeforces 11C](https://codeforces.com/contest/11/problem/C) |
-
-## Topics
-`implementation`
-
----
-
-## Problem Statement
-
-<div class="header"><div class="title">C. How Many Squares?</div><div class="time-limit"><div class="property-title">time limit per test</div>2 seconds</div><div class="memory-limit"><div class="property-title">memory limit per test</div>64 megabytes</div><div class="input-file input-standard" style="font-weight: bold"><div class="property-title">input</div>stdin</div><div class="output-file output-standard" style="font-weight: bold"><div class="property-title">output</div>stdout</div></div><div><p>You are given a 0-1 rectangular matrix. What is the number of squares in it? A square is a solid square frame (border) with linewidth equal to 1. A square should be at least <span class="tex-span">2 × 2</span>. We are only interested in two types of squares: </p><ol> <li> squares with each side parallel to a side of the matrix; </li><li> squares with each side parallel to a diagonal of the matrix. </li></ol><pre class="verbatim"><br>For example the following matrix contains only one square of the first type: <br>0000000 <br>0111100 <br>0100100 <br>0100100 <br>0111100<br></pre><pre class="verbatim"><br>The following matrix contains only one square of the second type:<br>0000000<br>0010000<br>0101000<br>0010000<br>0000000<br></pre><p>Regardless of type, a square must contain at least one <span class="tex-font-style-tt">1</span> and can't touch (by side or corner) any foreign <span class="tex-font-style-tt">1</span>. Of course, the lengths of the sides of each square should be equal.</p><p>How many squares are in the given matrix?</p></div><div class="input-specification"><div class="section-title">Input</div><p>The first line contains integer <span class="tex-span"><i>t</i></span> (<span class="tex-span">1 ≤ <i>t</i> ≤ 10000</span>), where <span class="tex-span"><i>t</i></span> is the number of test cases in the input. Then test cases follow. Each case starts with a line containing integers <span class="tex-span"><i>n</i></span> and <span class="tex-span"><i>m</i></span> (<span class="tex-span">2 ≤ <i>n</i>, <i>m</i> ≤ 250</span>), where <span class="tex-span"><i>n</i></span> is the number of rows and <span class="tex-span"><i>m</i></span> is the number of columns. The following <span class="tex-span"><i>n</i></span> lines contain <span class="tex-span"><i>m</i></span> characters each (<span class="tex-font-style-tt">0</span> or <span class="tex-font-style-tt">1</span>).</p><p>The total number of characters in all test cases doesn't exceed <span class="tex-span">10<sup class="upper-index">6</sup></span> for any input file.</p></div><div class="output-specification"><div class="section-title">Output</div><p>You should output exactly <span class="tex-span"><i>t</i></span> lines, with the answer to the <span class="tex-span"><i>i</i></span>-th test case on the <span class="tex-span"><i>i</i></span>-th line.</p></div><div class="sample-tests"><div class="section-title">Examples</div><div class="sample-test"><div class="input"><div class="title">Input<div title="Copy" data-clipboard-target="#id007630927434192104" id="id0035357821396050093" class="input-output-copier">Copy</div></div><pre id="id007630927434192104">2<br>8 8<br>00010001<br>00101000<br>01000100<br>10000010<br>01000100<br>00101000<br>11010011<br>11000011<br>10 10<br>1111111000<br>1000001000<br>1011001000<br>1011001010<br>1000001101<br>1001001010<br>1010101000<br>1001001000<br>1000001000<br>1111111000<br></pre></div><div class="output"><div class="title">Output<div title="Copy" data-clipboard-target="#id0042071361861011625" id="id00031322935219794124" class="input-output-copier">Copy</div></div><pre id="id0042071361861011625">1<br>2<br></pre></div><div class="input"><div class="title">Input<div title="Copy" data-clipboard-target="#id00983828985577429" id="id0003537437881963523" class="input-output-copier">Copy</div></div><pre id="id00983828985577429">1<br>12 11<br>11111111111<br>10000000001<br>10111111101<br>10100000101<br>10101100101<br>10101100101<br>10100000101<br>10100000101<br>10111111101<br>10000000001<br>11111111111<br>00000000000<br></pre></div><div class="output"><div class="title">Output<div title="Copy" data-clipboard-target="#id0028230744421938103" id="id0007486166427143937" class="input-output-copier">Copy</div></div><pre id="id0028230744421938103">3<br></pre></div></div></div>
+#include <bits/stdc++.h>
+using namespace std;
+ 
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    if (!(cin >> t)) return 0;
+    static int rowPref[250][251];
+    static int colPref[251][250];
+    static int diagPref[251][251];
+    static int antiPref[251][252];
+    static int rightRun[250][250];
+    static int downRun[250][250];
+    while (t--) {
+        int n, m;
+        cin >> n >> m;
+        vector<string> a(n);
+        for (int i = 0; i < n; i++) cin >> a[i];
+        for (int i = 0; i <= n; i++) antiPref[i][m + 1] = 0;
+        for (int i = 0; i < n; i++) {
+            rowPref[i][0] = 0;
+            for (int j = 0; j < m; j++) {
+                int v = a[i][j] - '0';
+                rowPref[i][j + 1] = rowPref[i][j] + v;
+                colPref[i + 1][j] = colPref[i][j] + v;
+                diagPref[i + 1][j + 1] = diagPref[i][j] + v;
+                antiPref[i + 1][j + 1] = antiPref[i][j + 2] + v;
+            }
+        }
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = m - 1; j >= 0; j--) {
+                if (a[i][j] == '1') {
+                    rightRun[i][j] = 1 + (j + 1 < m ? rightRun[i][j + 1] : 0);
+                    downRun[i][j] = 1 + (i + 1 < n ? downRun[i + 1][j] : 0);
+                } else {
+                    rightRun[i][j] = 0;
+                    downRun[i][j] = 0;
+                }
+            }
+        }
+        auto rowSum = [&](int r, int l, int rr) {
+            l = max(l, 0);
+            rr = min(rr, m - 1);
+            if (l > rr) return 0;
+            return rowPref[r][rr + 1] - rowPref[r][l];
+        };
+        auto colSum = [&](int c, int u, int d) {
+            u = max(u, 0);
+            d = min(d, n - 1);
+            if (u > d) return 0;
+            return colPref[d + 1][c] - colPref[u][c];
+        };
+        auto segDR = [&](int x, int y, int cnt) {
+            int lo = max({0, -x, -y});
+            int hi = min({cnt - 1, n - 1 - x, m - 1 - y});
+            if (lo > hi) return 0;
+            return diagPref[x + hi + 1][y + hi + 1] - diagPref[x + lo][y + lo];
+        };
+        auto segAD = [&](int x, int y, int cnt) {
+            int lo = max({0, -x, y - (m - 1)});
+            int hi = min({cnt - 1, n - 1 - x, y});
+            if (lo > hi) return 0;
+            return antiPref[x + hi + 1][y - hi + 1] - antiPref[x + lo][y - lo + 2];
+        };
+        auto segDRin = [&](int x, int y, int cnt) {
+            return diagPref[x + cnt][y + cnt] - diagPref[x][y];
+        };
+        auto segADin = [&](int x, int y, int cnt) {
+            return antiPref[x + cnt][y - cnt + 2] - antiPref[x][y + 2];
+        };
+        auto ringIn = [&](int cx, int cy, int d) {
+            if (d == 0) return a[cx][cy] - '0';
+            return segDRin(cx - d, cy, d + 1) + segADin(cx, cy + d, d + 1) +
+                   segDRin(cx, cy - d, d + 1) + segADin(cx - d, cy, d + 1);
+        };
+        auto ringOut = [&](int cx, int cy, int d, bool excludeTips) {
+            if (!excludeTips) {
+                return segDR(cx - d, cy, d + 1) + segAD(cx, cy + d, d + 1) +
+                       segDR(cx, cy - d, d + 1) + segAD(cx - d, cy, d + 1);
+            }
+            return segDR(cx - d + 1, cy + 1, d - 1) + segAD(cx + 1, cy + d - 1, d - 1) +
+                   segDR(cx + 1, cy - d + 1, d - 1) + segAD(cx - d + 1, cy - 1, d - 1);
+        };
+        auto ringOutIn = [&](int cx, int cy, int d, bool excludeTips) {
+            if (!excludeTips) return ringIn(cx, cy, d);
+            return segDRin(cx - d + 1, cy + 1, d - 1) + segADin(cx + 1, cy + d - 1, d - 1) +
+                   segDRin(cx + 1, cy - d + 1, d - 1) + segADin(cx - d + 1, cy - 1, d - 1);
+        };
+        long long ans = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (a[i][j] != '1') continue;
+                int maxK = min({n - i, m - j, rightRun[i][j], downRun[i][j]});
+                for (int k = 2; k <= maxK; k++) {
+                    if (a[i][j + k - 1] != '1' || a[i + k - 1][j] != '1' ||
+                        a[i + k - 1][j + k - 1] != '1') continue;
+                    bool bad = false;
+                    if (i > 0 && rowSum(i - 1, j - 1, j + k) > 0) bad = true;
+                    if (!bad && i + k < n && rowSum(i + k, j - 1, j + k) > 0) bad = true;
+                    if (!bad && j > 0 && colSum(j - 1, i - 1, i + k) > 0) bad = true;
+                    if (!bad && j + k < m && colSum(j + k, i - 1, i + k) > 0) bad = true;
+                    if (!bad && k >= 3) {
+                        if (rowPref[i + 1][j + k - 1] - rowPref[i + 1][j + 1] > 0) bad = true;
+                        else if (rowPref[i + k - 2][j + k - 1] - rowPref[i + k - 2][j + 1] > 0) bad = true;
+                        else if (colPref[i + k - 1][j + 1] - colPref[i + 1][j + 1] > 0) bad = true;
+                        else if (colPref[i + k - 1][j + k - 2] - colPref[i + 1][j + k - 2] > 0) bad = true;
+                    }
+                    if (bad) continue;
+                    if (rightRun[i + k - 1][j] >= k && downRun[i][j + k - 1] >= k) ans++;
+                }
+            }
+        }
+        for (int x = 1; x + 1 < n; x++) {
+            for (int y = 1; y + 1 < m; y++) {
+                int maxR = min(min(x, y), min(n - 1 - x, m - 1 - y));
+                for (int r = 1; r <= maxR; r++) {
+                    if (a[x - r][y] != '1' || a[x + r][y] != '1' ||
+                        a[x][y - r] != '1' || a[x][y + r] != '1') continue;
+                    if (ringIn(x, y, r - 1) > 0) continue;
+                    if (r >= 2 && ringIn(x, y, r - 2) > 0) continue;
+                    bool inside = x >= r + 2 && y >= r + 2 && x + r + 2 < n && y + r + 2 < m;
+                    if (inside) {
+                        if (ringOutIn(x, y, r + 1, false) > 0) continue;
+                        if (ringOutIn(x, y, r + 2, true) > 0) continue;
+                    } else {
+                        if (ringOut(x, y, r + 1, false) > 0) continue;
+                        if (ringOut(x, y, r + 2, true) > 0) continue;
+                    }
+                    if (segDRin(x - r, y, r + 1) == r + 1 &&
+                        segADin(x, y + r, r + 1) == r + 1 &&
+                        segDRin(x, y - r, r + 1) == r + 1 &&
+                        segADin(x - r, y, r + 1) == r + 1) ans++;
+                }
+            }
+        }
+        cout << ans << '
+';
+    }
+    return 0;
+}
